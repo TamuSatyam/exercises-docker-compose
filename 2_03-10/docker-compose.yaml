@@ -27,7 +27,4 @@ services:
     environment:
       POSTGRES_PASSWORD: admin123@!
     volumes:
-      - database:/var/lib/postgresql
-
-volumes:
-  database:
+      - ./database:/var/lib/postgresql
