@@ -11,9 +11,23 @@ services:
     environment:
       - REQUEST_ORIGIN=http://localhost:5001
       - REDIS_HOST=redis
+      - POSTGRES_HOST=db
+      - POSTGRES_PASSWORD=admin123@!
     restart: unless-stopped
     depends_on:
       - redis
+      - db
 
   redis:
     image: redis
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: admin123@!
+    volumes:
+      - database:/var/lib/postgresql
+
+volumes:
+  database:
