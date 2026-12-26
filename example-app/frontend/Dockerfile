@@ -1,13 +1,11 @@
 FROM ubuntu:24.04
 
-WORKDIR /usr/src/app
-
 RUN apt-get update -y && apt-get install -y curl
 RUN curl -sL https://deb.nodesource.com/setup_16.x | bash && apt-get install -y nodejs
 
 COPY . .
 
-ENV REACT_APP_BACKEND_URL=http://localhost:8080
+ENV REACT_APP_BACKEND_URL=http://localhost:8000/api
 
 RUN npm install
 RUN npm run build
