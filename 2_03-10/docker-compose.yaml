@@ -1,13 +1,9 @@
 services:
   frontend:
     image: tamusatyam/frontend
-    ports:
-      - 5001:5001
 
   backend:
     image: tamusatyam/backend
-    ports:
-      - 8080:8080
     environment:
       - REQUEST_ORIGIN=http://localhost:8000
       - REDIS_HOST=redis
